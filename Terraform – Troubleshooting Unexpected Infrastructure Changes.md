@@ -2,7 +2,7 @@
 
 ![Terraform](https://img.shields.io/badge/Terraform-Infrastructure%20as%20Code-7B42BC?logo=terraform&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-EC2-FF9900?logo=amazonaws&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Resolved-success)
+![Status](https://img.shields.io/badge/Status-Troubleshooting%20Documented-blue)
 
 ## 📌 Project Overview
 
@@ -55,6 +55,8 @@ I configured two AWS providers to manage resources in different regions:
 - London: `eu-west-2`
 - Stockholm: `eu-north-1`
 
+**provider.tf**
+
 ```hcl
 terraform {
   required_providers {
@@ -91,12 +93,12 @@ variable "instance_type" {
 }
 
 locals {
-  instance_ami         = "ami-0ed1683b239d12db0"
-  instance_import_ami  = "ami-040bf97b1644734d8"
+  instance_ami        = "ami-xxxxxxxxxxxxxxxxx"
+  instance_import_ami = "ami-yyyyyyyyyyyyyyyyy"
 }
 ```
 
-This allowed each EC2 instance to reference its own AMI rather than sharing an incorrect value.
+*Note: AMI IDs have been replaced with placeholders for portfolio purposes. Valid AMI IDs must be supplied before deployment.*
 
 ### 3. Identifying the Root Cause
 
@@ -114,7 +116,7 @@ Because changing an EC2 instance's AMI requires replacement, Terraform proposed 
 
 ### 4. Applying the Correction
 
-I corrected the local variable reference so that each EC2 instance used the appropriate AMI.
+I corrected the local variable reference so that each EC2 instance used its own AMI.
 
 **ec2.tf**
 
@@ -155,6 +157,20 @@ terraform plan
 
 *Final verification is pending confirmation from the latest Terraform plan.*
 
+## 🔐 Security Considerations
+
+Before publishing the project, I replaced infrastructure-specific identifiers with example placeholders.
+
+For this public portfolio:
+
+- AWS account IDs and resource-specific identifiers are not included.
+- EC2 instance IDs, subnet IDs and security group IDs are omitted.
+- AMI IDs are represented by placeholders.
+- No AWS access keys, secret keys or credentials are included.
+- Terraform state files are excluded from the repository.
+
+The example configuration is intended for demonstration and must be updated with valid AWS resource values before use.
+
 ## 📚 Key Learnings
 
 Through this troubleshooting exercise, I developed a better understanding of:
@@ -165,11 +181,12 @@ Through this troubleshooting exercise, I developed a better understanding of:
 - How incorrect resource attributes can trigger unnecessary replacements.
 - How to interpret Terraform plan output.
 - Why reviewing infrastructure changes before running `terraform apply` is important.
+- The importance of protecting sensitive infrastructure information when publishing projects.
 
 ## 💡 Conclusion
 
 This project helped me understand how small configuration mistakes can result in significant infrastructure changes.
 
-It reinforced the importance of understanding Terraform state, provider configurations, resource attributes and plan output before making changes to live infrastructure.
+It reinforced the importance of understanding Terraform state, provider configurations, resource attributes and plan output before making changes to AWS infrastructure.
 
 Rather than simply applying the proposed changes, I investigated the cause and corrected the configuration to better match the existing AWS resources.
